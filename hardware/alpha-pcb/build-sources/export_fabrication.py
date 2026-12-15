@@ -14,7 +14,7 @@ def polygons(g):
  if not hasattr(g,'geoms'):return []
  return [p for x in g.geoms for p in polygons(x)]
 def gerber(path,geoms,H,function):
- lines=['G04 MarketSys Alpha - ENGINEERING REVIEW - NOT ORDER RELEASE*','%FSLAX46Y46*%','%MOMM*%','%TF.GenerationSoftware,MarketSys,alpha-export,0.1*%',f'%TF.FileFunction,{function}*%','%LPD*%','%ADD10C,0.100000*%','D10*','G01*']
+ lines=['G04 PenNet Alpha - ENGINEERING REVIEW - NOT ORDER RELEASE*','%FSLAX46Y46*%','%MOMM*%','%TF.GenerationSoftware,PenNet,alpha-export,0.1*%',f'%TF.FileFunction,{function}*%','%LPD*%','%ADD10C,0.100000*%','D10*','G01*']
  def coord(pt):return f'X{round(pt[0]*1e6)}Y{round((H-pt[1])*1e6)}'
  def region(coords,polarity):
   lines.extend([f'%LP{polarity}*%','G36*',coord(coords[0])+'D02*'])
@@ -106,7 +106,7 @@ for board in ('main','led'):
  openings=unary_union(mask[1]).buffer(.08);silkgeom=unary_union(silk).difference(openings).intersection(box(.5,.5,W-.5,H-.5))
  gerber(folder/f'{board}.GTO',[silkgeom],H,'Legend,Top')
  # Outline is a stroked closed profile, not filled board copper.
- outline=['G04 MarketSys board outline*','%FSLAX46Y46*%','%MOMM*%','%ADD10C,0.100000*%','D10*','G01*','X0Y0D02*',f'X{round(W*1e6)}Y0D01*',f'X{round(W*1e6)}Y{round(H*1e6)}D01*',f'X0Y{round(H*1e6)}D01*','X0Y0D01*','M02*'];(folder/f'{board}.GKO').write_text('\n'.join(outline)+'\n')
+ outline=['G04 PenNet board outline*','%FSLAX46Y46*%','%MOMM*%','%ADD10C,0.100000*%','D10*','G01*','X0Y0D02*',f'X{round(W*1e6)}Y0D01*',f'X{round(W*1e6)}Y{round(H*1e6)}D01*',f'X0Y{round(H*1e6)}D01*','X0Y0D01*','M02*'];(folder/f'{board}.GKO').write_text('\n'.join(outline)+'\n')
  for plated,name in [(True,'PTH'),(False,'NPTH')]:
   dd=[d for d in drills if d['plated']==plated];tools=sorted(set(round(d['diameter'],4) for d in dd));lines=['M48',';FILE_FORMAT=4:6','METRIC,TZ']+[f'T{i+1:02}C{v:.4f}' for i,v in enumerate(tools)]+['G90','%','G05']
   for i,diam in enumerate(tools):
@@ -119,7 +119,7 @@ for board in ('main','led'):
   lines+=['M30'];(folder/f'{board}-{name}.drl').write_text('\n'.join(lines)+'\n')
  # Add fill to native file as individual simple polygons. Holes require triangulation.
  from shapely.ops import triangulate
- native=json.loads((OUT/'pcb'/f'MarketSys-alpha-{board}-routed.json').read_text())
+ native=json.loads((OUT/'pcb'/f'PenNet-alpha-{board}-routed.json').read_text())
  idx=0
  for layer,net,g in fill_native:
   for xx in range(0,W,8):
@@ -132,6 +132,6 @@ for board in ('main','led'):
        if poly.area<.00001:continue
        pts=' '.join(str(round(v/.254,6)) for xy in poly.exterior.coords for v in xy)
        native['shape'].append(f'SOLIDREGION~{layer}~{net}~{pts}~solid~ggeFILL_{board}_{idx}~0');idx+=1
- (OUT/'pcb'/f'MarketSys-alpha-{board}-filled.json').write_text(json.dumps(native,indent=2))
+ (OUT/'pcb'/f'PenNet-alpha-{board}-filled.json').write_text(json.dumps(native,indent=2))
  (OUT/'checks'/f'{board}-fill-check.json').write_text(json.dumps({'fill_net':plane_net,'foreign_net_clearance_mm':.15,'removed_unconnected_islands':True,'note':'Geometric fill generation; native CAD review and RF return-path assessment still required.'},indent=2))
  print(board,'review Gerbers/drills and filled EasyEDA source exported')

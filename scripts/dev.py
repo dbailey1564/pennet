@@ -13,7 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((ROOT / "toolchain.json").read_text())
 TOOLS = ROOT.parent / "Tools"
 CLI = TOOLS / "arduino-cli" / LOCK["arduino_cli_version"] / "arduino-cli"
-ENV = TOOLS / "marketsys-rui3"
+ENV = TOOLS / "pennet-rui3"
+if not ENV.exists() and (TOOLS / "marketsys-rui3").is_dir():
+    ENV = TOOLS / "marketsys-rui3"
+# The existing pinned configuration records physical paths.
+ENV = ENV.resolve()
 CONFIG = ENV / "arduino-cli.yaml"
 REFERENCE = TOOLS / "RUI3-Best-Practice"
 
@@ -24,7 +28,7 @@ def cli(*args, **kwargs):
     return run(CLI, "--config-file", CONFIG, *args, **kwargs)
 
 def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "MarketSys-build-setup"})
+    request = urllib.request.Request(url, headers={"User-Agent": "PenNet-build-setup"})
     with urllib.request.urlopen(request, timeout=120) as response:
         return response.read()
 

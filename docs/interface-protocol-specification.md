@@ -1,4 +1,4 @@
-# MarketSys Interface Protocol Specification
+# PenNet Interface Protocol Specification
 
 Review proposal — October 24, 2026. This document defines the proposed
 app-to-controller interface. Firmware does not yet implement this host protocol.

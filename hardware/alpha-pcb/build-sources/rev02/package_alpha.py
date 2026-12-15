@@ -23,7 +23,7 @@ for p in sorted((OUT/'fabrication-review').rglob('*')):
   bounds=g.bounding_box();parsed.append({'file':str(p.relative_to(OUT)),'objects':len(g.objects),'bounds_mm':bounds,'warnings':[str(z.message) for z in ww]})
 (OUT/'checks'/'fabrication-parser-check.json').write_text(json.dumps(parsed,indent=2))
 
-(OUT/'README.md').write_text('''# MarketSys alpha PCB engineering package — 0.2
+(OUT/'README.md').write_text('''# PenNet alpha PCB engineering package — 0.2
 
 This package contains the main PCB and a separate LED carrier for mounting at
 90 degrees by cable. Enclosure, battery enclosure, cell and antenna cable are
@@ -65,7 +65,7 @@ adding OFF/ON labels to the enclosure; the PCB is labeled POWER.
 Open the main board and sheets 01–06 in one EasyEDA Standard project. Open the
 carrier and sheet 07 in a separate project. Do not update either PCB from a
 combined main-plus-carrier netlist. Import through File > Open > EasyEDA.
-Use `MarketSys-alpha-main-import.zip` and `MarketSys-alpha-led-import.zip`
+Use `PenNet-alpha-main-import.zip` and `PenNet-alpha-led-import.zip`
 for the source-document sets. These are import bundles, not cloud project IDs.
 
 The main board is 64 x 64 mm; LED carrier 20 x 22 mm. Proposed fabrication:
@@ -201,18 +201,18 @@ manufacturing order or payment has been performed as part of this package.
 
 # Each import archive contains only that PCB and its associated schematic sheets.
 for board in ('main','led'):
- with zipfile.ZipFile(ROOT/f'MarketSys-alpha-{board}-import.zip','w',zipfile.ZIP_DEFLATED) as z:
-  p=OUT/'pcb'/f'MarketSys-alpha-{board}-filled.json';z.write(p,p.name)
+ with zipfile.ZipFile(ROOT/f'PenNet-alpha-{board}-import.zip','w',zipfile.ZIP_DEFLATED) as z:
+  p=OUT/'pcb'/f'PenNet-alpha-{board}-filled.json';z.write(p,p.name)
   for p in sorted((OUT/'schematic').glob('*.json')):
    if (p.name.startswith('07-'))==(board=='led'):z.write(p,p.name)
 manifest=[]
 for p in sorted(OUT.rglob('*')):
  if p.is_file() and p.name!='manifest.json':manifest.append({'path':p.relative_to(OUT).as_posix(),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2))
-with zipfile.ZipFile(ROOT/'MarketSys-alpha-0.2-engineering-package.zip','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(ROOT/'PenNet-alpha-0.2-engineering-package.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in OUT.rglob('*'):
   if p.is_file():z.write(p,p.relative_to(OUT))
- for p in ROOT.glob('MarketSys-alpha-*-import.zip'):z.write(p,p.name)
-with zipfile.ZipFile(ROOT/'MarketSys-alpha-0.2-engineering-package.zip') as z:assert z.testzip() is None
+ for p in ROOT.glob('PenNet-alpha-*-import.zip'):z.write(p,p.name)
+with zipfile.ZipFile(ROOT/'PenNet-alpha-0.2-engineering-package.zip') as z:assert z.testzip() is None
 print('Packaged',len(manifest),'files. Independent parser checked',len(parsed),'Gerber/drill files.')
 print('Package is engineering review only; see release-review.md for explicit release gates.')

@@ -1,4 +1,4 @@
-# MarketSys prototype context
+# PenNet prototype context
 
 This is a project-decision record carried forward from Daniel's referenced
 **Prototyping MS** conversation and the continuation in Codex on 2026-10-20.
@@ -641,7 +641,7 @@ faults, ACTIVE/LAST empty, auction generation 3.
 
 User requested a reboot test. Inspection of the installed RUI3 At_P2pSend
 implementation established that its existing AT+PSEND can transmit a valid
-MarketSys REBOOT frame without new firmware. An isolated bench helper waited
+PenNet REBOOT frame without new firmware. An isolated bench helper waited
 for an idle controller reconciliation boundary, verified Node3 ready/OFF, and
 sent exactly one CRC-checked addressed REBOOT frame with a fresh token. It
 matched the REBOOT_ACK by node/token/CRC, then observed Node3 STATUS BOOTING
@@ -651,7 +651,7 @@ fault query showed no faults and desired OFF on all three nodes.
 
 This verifies successful on-device remote reboot execution and post-boot
 readiness. It used the installed vendor raw-send interface as a bench injection;
-there is still no dedicated MarketSys standalone reboot AT command. Earlier
+there is still no dedicated PenNet standalone reboot AT command. Earlier
 statements that the firmware cannot remotely reboot at all were too broad:
 the node handler exists and is now hardware-tested. No firmware was changed
 or reflashed. This test did not force the automatic failed-OFF trigger or

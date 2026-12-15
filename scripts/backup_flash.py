@@ -17,7 +17,7 @@ if args.expected_uid and not re.fullmatch(r'[0-9a-fA-F]{24}', args.expected_uid)
     parser.error('Expected UID must contain exactly 24 hexadecimal digits')
 os.umask(0o077)
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-destination = ROOT.parent / "Backups" / "marketsys" / args.board / stamp
+destination = ROOT.parent / "Backups" / "pennet" / args.board / stamp
 destination.mkdir(parents=True, exist_ok=False)
 first = destination / "original-main-flash.bin"
 second = destination / "verification-read.bin"

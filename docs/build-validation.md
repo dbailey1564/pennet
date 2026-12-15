@@ -10,7 +10,7 @@ Windows development machine. These are compile results, not hardware test result
   `28a8e119c498a25607821c36cb2dc49e8463941b261a0d99091baa7bc692dd2b`.
 - RUI3: **rak_rui:stm32@4.2.4**.
 - Compiler dependency: **arm-none-eabi-gcc 9-2019q4**.
-- MarketSys target, corrected after inspecting the supplied board photo:
+- PenNet target, corrected after inspecting the supplied board photo:
   **rak_rui:stm32:WisDuoRAK3272SiPBoard**.
 - Unchanged vendor-reference target:
   **rak_rui:stm32:WisDuoRAK3172EvaluationBoard**. The references require

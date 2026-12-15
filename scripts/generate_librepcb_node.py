@@ -1,7 +1,7 @@
 from pathlib import Path
 import math,uuid,json,csv,shutil,re
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'hardware/librepcb/marketsys-node'
+OUT=ROOT/'hardware/librepcb/pennet-node'
 NS=uuid.UUID('80e53dbc-cb56-4ec7-a306-607991aaac65')
 def uid(s):return str(uuid.UUID(bytes=uuid.uuid5(NS,s).bytes,version=4))
 def q(s):return json.dumps(str(s),ensure_ascii=True)
@@ -13,7 +13,7 @@ def text(key,value,x,y,size=1.8,layer='sch_documentation',align='left bottom',ro
 def poly(key,points,width=.25,fill=False,grab=False):
  return f'(polygon {uid(key)} (layer sym_outlines) (width {f(width)}) (fill {str(fill).lower()}) (grab_area {str(grab).lower()}) '+''.join(f'(vertex (position {f(x)} {f(y)}) (angle 0.0))' for x,y in points)+')'
 def meta(kind,name):
- return f'(name {q(name)}) (description {q(name+"; schematic model, no PCB footprint assigned")}) (keywords "marketsys,node") (author "MarketSys") (version "0.1") (created 2026-11-04T00:00:00Z) (deprecated false) (generated_by "marketsys-node-generator")'
+ return f'(name {q(name)}) (description {q(name+"; schematic model, no PCB footprint assigned")}) (keywords "pennet,node") (author "Silent Siren") (version "0.1") (created 2026-11-04T00:00:00Z) (deprecated false) (generated_by "pennet-node-generator")'
 GRAPHICS={};LIB={};PINS={};SYMS={};COMPS={};SIGNALS={};INST=[];NETS={};SEGS=[];NOTES=[];BOM=[];CONNECTIONS={};counter=0
 
 def symbol(kind,pins,graphics):
@@ -179,10 +179,10 @@ assert CONNECTIONS['IC1.D1']=='LED_BLUE_K' and CONNECTIONS['IC1.D2']=='LED_RED_K
 assert CONNECTIONS['J2.DAP_TX']==CONNECTIONS['U1.UART_RX']=='UART_RX'
 assert CONNECTIONS['J2.DAP_RX']==CONNECTIONS['U1.UART_TX']=='UART_TX'
 
-NOTES=[text('title','MARKETSYS  |  STANDARD PEN INDICATOR NODE',10,228,4),text('subtitle','Bench schematic - original MOSFET allocation - editable LibrePCB project',10,220,2.1),text('powernote','J1: externally regulated 5 V + 3.3 V. No battery charger or regulator is included.',10,210,1.8),text('currentnote','Trim driver to approximately 160 mA. Firmware selects one colour at a time.',175,165,1.8),text('returnnote','LED_RETURN = driver L-; keep separate from supply GND.',175,157,1.8),text('programnote','Programming power is an ALTERNATIVE 3.3 V source; do not parallel supplies.',10,5,1.7),text('unusednote','IC2B: unused in the standard assembly. All three terminals unconnected.',190,5,1.7),text('scopenote','Module connections shown functionally. No PCB footprints or manufacturing pad assignments.',10,-5,1.7),text('variantnote','Node2 repair only: red uses IC2B (G3/S2/D4) instead of IC1B. This sheet preserves standard wiring.',10,-12,1.7),text('antenna','Attach the module antenna before powering the node.',10,52,1.7)]
+NOTES=[text('title','PenNet  |  STANDARD PEN INDICATOR NODE',10,228,4),text('subtitle','Bench schematic - original MOSFET allocation - editable LibrePCB project',10,220,2.1),text('powernote','J1: externally regulated 5 V + 3.3 V. No battery charger or regulator is included.',10,210,1.8),text('currentnote','Trim driver to approximately 160 mA. Firmware selects one colour at a time.',175,165,1.8),text('returnnote','LED_RETURN = driver L-; keep separate from supply GND.',175,157,1.8),text('programnote','Programming power is an ALTERNATIVE 3.3 V source; do not parallel supplies.',10,5,1.7),text('unusednote','IC2B: unused in the standard assembly. All three terminals unconnected.',190,5,1.7),text('scopenote','Module connections shown functionally. No PCB footprints or manufacturing pad assignments.',10,-5,1.7),text('variantnote','Node2 repair only: red uses IC2B (G3/S2/D4) instead of IC1B. This sheet preserves standard wiring.',10,-12,1.7),text('antenna','Attach the module antenna before powering the node.',10,52,1.7)]
 # Write complete self-contained native project.
-write(OUT/'.librepcb-project','2');write(OUT/'marketsys-node.lpp','LIBREPCB-PROJECT')
-write(OUT/'project/metadata.lp',f'(librepcb_project_metadata {uid("project")} (name "MarketSys Node - Standard") (author "MarketSys") (version "0.1") (created 2026-11-04T00:00:00Z))')
+write(OUT/'.librepcb-project','2');write(OUT/'pennet-node.lpp','LIBREPCB-PROJECT')
+write(OUT/'project/metadata.lp',f'(librepcb_project_metadata {uid("project")} (name "PenNet Node - Standard") (author "Silent Siren") (version "0.1") (created 2026-11-04T00:00:00Z))')
 write(OUT/'project/settings.lp','(librepcb_project_settings (library_locale_order (locale "en_US")) (library_norm_order (norm "IEC 60617")) (custom_bom_attributes) (default_lock_component_assembly false))')
 write(OUT/'project/jobs.lp','(librepcb_jobs)');write(OUT/'boards/boards.lp','(librepcb_boards)');write(OUT/'circuit/erc.lp','(librepcb_erc)')
 variant=uid('assembly');nc=uid('netclass');circuit=[f'(librepcb_circuit (variant {variant} (name "Standard") (description "Original standard node"))',f'(netclass {nc} (name "default") (default_trace_width inherit) (default_via_drill_diameter inherit) (min_copper_copper_clearance 0.0) (min_copper_width 0.0) (min_via_drill_diameter 0.0))']
@@ -199,9 +199,9 @@ assert font.exists(), 'Preserve the bundled CC0 newstroke.bene font when regener
 write(OUT/'.gitignore','.autosave/\n.backup/\nuser/\n*.user.lp\n.lock\n*~')
 with (OUT/'connections.csv').open('w',newline='') as out:
  writer=csv.writer(out);writer.writerow(['component.signal','net']);writer.writerows(sorted(CONNECTIONS.items()))
-write(OUT/'README.md','''# MarketSys standard node schematic
+write(OUT/'README.md','''# PenNet standard node schematic
 
-Open marketsys-node.lpp in LibrePCB 2.x, or open the accompanying .lppz archive.
+Open pennet-node.lpp in LibrePCB 2.x. The older packaged preview is historical.
 All schematic symbols/components are embedded; no external library installation
 is needed. This is an editable electrical schematic, not a PCB layout.
 

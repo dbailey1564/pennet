@@ -4,7 +4,9 @@ Uses controller business flow; the deferred application event interface is not i
 import argparse,json,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-PYTHON=ROOT.parent/'Tools/marketsys-uart-venv/bin/python'
+PYTHON=ROOT.parent/'Tools/pennet-uart-venv/bin/python'
+if not PYTHON.exists():
+    PYTHON=ROOT.parent/'Tools/marketsys-uart-venv/bin/python'
 # Only destinations are sent. All resulting states are computed by the controller.
 STEPS=[
  ("All OFF",None,["OFF","OFF","OFF"]),

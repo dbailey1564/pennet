@@ -20,7 +20,7 @@ for p in new:
   for oldpad,newpad in zip(a[p['ref']]['pads'],p['pads']):
    assert oldpad['net']==newpad['net'] and oldpad['pin']==newpad['pin']
    assert Polygon(oldpad['polygon']).hausdorff_distance(Polygon(newpad['polygon']))<.00001
-pcb=json.loads((OUT/'pcb/MarketSys-alpha-main.json').read_text());checked=0
+pcb=json.loads((OUT/'pcb/PenNet-alpha-main.json').read_text());checked=0
 for shape in pcb['shape']:
  if not shape.startswith('LIB~'):continue
  head,*parts=shape.split('#@$');ref=head.split('~')[6][3:]

@@ -51,7 +51,7 @@ Each activation expires after 10 seconds, enforced by the running loop.
 This timeout is software behavior, not an independent hardware cutoff.
 Malformed LED writes leave all outputs OFF and return an error.
 
-On Lin, use the marketsys-uart-venv Python with `scripts/node1_led.py` and
+On Lin, use the pennet-uart-venv Python with `scripts/node1_led.py` and
 one of `status`, `off`, `blue`, `red`, `green`, or `verify`.
 The verify action actively exercises all three GPIO outputs; use it with
 the LED driver disconnected unless those activations are intended.

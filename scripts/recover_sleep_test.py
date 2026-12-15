@@ -14,7 +14,7 @@ assert hashlib.sha256(data).hexdigest() == '3f74352ff11e134cc110dd32bbdb7bcbe38f
 failed_snapshot = backup.parent.parent / '20261021T032832.288564Z-sleep-recovery/before.bin'
 failed = failed_snapshot.read_bytes()[0x6000:0x6000 + 61392]
 assert hashlib.sha256(failed).hexdigest() == '1cce650e122519ecb43cc8c9fc38b68a8f3db6ceadc4522e07b2587c6edf4537'
-dest = root.parent / 'Backups/marketsys/prototype-01' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ') + '-sleep-recovery')
+dest = root.parent / 'Backups/pennet/prototype-01' / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ') + '-sleep-recovery')
 dest.mkdir()
 app = dest / 'working-app.bin'
 record = dest / 'working-update-record-page.bin'

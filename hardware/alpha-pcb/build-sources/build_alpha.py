@@ -1,4 +1,4 @@
-"""MarketSys alpha CAD. Library sources retained; no demo files are modified."""
+"""PenNet alpha CAD. Library sources retained; no demo files are modified."""
 from pathlib import Path
 import sys,json,csv,math,re,collections,hashlib
 ROOT=Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ PARTS=[];LIB={};u=lambda v:round(v/.254,6)
 def lib(c):
  if c=='PCB_TESTPOINT' and c not in LIB:
   pin='P~show~0~1~0~0~0~ggeTP~0^^0~0^^M 0 0 h 10~#880000^^1~12~3~0~TP~start~~7pt^^1~0~-3~0~1~start~~7pt^^0~0~0^^0~M 0 0'
-  LIB[c]={'title':'PCB test point (fabricated copper)','uuid':'marketsys-tp-symbol','dataStr':{'head':{'docType':'2','c_para':{'pre':'TP?'}},'shape':[pin]},'packageDetail':{'title':'TESTPOINT_1MM','uuid':'marketsys-tp-1mm','dataStr':{'head':{'docType':'4','x':0,'y':0,'c_para':{'package':'TESTPOINT_1MM','Contributor':'MarketSys'}},'shape':['PAD~ELLIPSE~0~0~3.937008~3.937008~1~~1~0~~0~ggeTPpad~0~~Y~0']}}}
+  LIB[c]={'title':'PCB test point (fabricated copper)','uuid':'marketsys-tp-symbol','dataStr':{'head':{'docType':'2','c_para':{'pre':'TP?'}},'shape':[pin]},'packageDetail':{'title':'TESTPOINT_1MM','uuid':'marketsys-tp-1mm','dataStr':{'head':{'docType':'4','x':0,'y':0,'c_para':{'package':'TESTPOINT_1MM','Contributor':'Silent Siren'}},'shape':['PAD~ELLIPSE~0~0~3.937008~3.937008~1~~1~0~~0~ggeTPpad~0~~Y~0']}}}
  if c not in LIB:
   LIB[c]=json.loads((ROOT/'library-cache'/f'{c}.json').read_bytes())['result']
  return LIB[c]
@@ -223,18 +223,18 @@ def pcb(board):
  shapes.append('TRACK~0.4~10~~'+f'0 0 {u(W)} 0 {u(W)} {u(H)} 0 {u(H)} 0 0'+f'~ggeOUTLINE_{board}~0')
  for i,(x,y) in enumerate([(3,3),(61,3),(3,61),(61,61)] if board=='main' else [(3,3),(17,3)]):
   shapes.append(f'HOLE~{u(x)}~{u(y)}~{u(2.7)}~ggeMOUNT_{board}{i}~0')
- doc={'head':{'docType':'3','editorVersion':'6.5.61','newgId':True,'c_para':{'name':'MarketSys Alpha '+board,'STATUS':'ENGINEERING REVIEW - NOT ORDER RELEASE'}},
+ doc={'head':{'docType':'3','editorVersion':'6.5.61','newgId':True,'c_para':{'name':'PenNet Alpha '+board,'STATUS':'ENGINEERING REVIEW - NOT ORDER RELEASE'}},
  'canvas':'CA~1600~1600~#000000~yes~#FFFFFF~1~1600~1600~line~1~mm~1~45~visible~0.5~0~0',
  'layers':['1~TopLayer~#FF0000~true~true~true','2~BottomLayer~#0000FF~true~false~true','3~TopSilkLayer~#FFFF00~true~false~true','4~BottomSilkLayer~#66CC33~false~false~true','5~TopPasterLayer~#808080~false~false~true','6~BottomPasterLayer~#800000~false~false~true','7~TopSolderLayer~#800080~false~false~true','8~BottomSolderLayer~#AA00FF~false~false~true','10~BoardOutLine~#FF00FF~true~false~true','11~Multi-Layer~#C0C0C0~true~false~true','12~Document~#FFFFFF~true~false~true'],
  'shape':shapes,'BBox':{'x':0,'y':0,'width':u(W),'height':u(H)},'DRCRULE':{'trackWidth':u(.18),'clearance':u(.15),'track2Track':u(.15),'pad2Pad':u(.15),'track2Pad':u(.15),'hole2Hole':u(.25),'holeSize':u(.3),'viaHoleDiameter':u(.3),'viaDiameter':u(.6)}}
- (OUT/'pcb'/f'MarketSys-alpha-{board}.json').write_text(json.dumps(doc,indent=2))
+ (OUT/'pcb'/f'PenNet-alpha-{board}.json').write_text(json.dumps(doc,indent=2))
  return doc
 DOCS={b:pcb(b) for b in ('main','led')}
 
 def schematic(sheet):
  ps=[p for p in PARTS if p['sheet']==sheet];shapes=[];gx=80;gy=100;colwidth=570;rowheight=0;maxx=0
  def txt(v,x,y,kind='L'):return f'T~{kind}~{x}~{y}~0~#000080~Arial~10pt~~~~comment~{v}~1~start~ggeTXT{len(shapes)}_{x}_{y}~0~'
- shapes.append(txt('MarketSys Alpha / '+sheet+' / engineering review',60,50))
+ shapes.append(txt('PenNet Alpha / '+sheet+' / engineering review',60,50))
  for i,p in enumerate(ps):
   pins=list(p['pins']);rows=math.ceil(len(pins)/2);height=max(50,rows*20+10)
   if gy+height>1700:gx+=colwidth;gy=100
@@ -248,7 +248,7 @@ def schematic(sheet):
     shapes.append(f'N~{ex}~{py}~0~#0000FF~{net}~ggeN_{p["ref"]}_{pin}~start~{ex+2}~{py-3}~Arial~7pt~0')
    else:shapes.append(f'O~{px}~{py}~ggeNC_{p["ref"]}_{pin}~M{px-3},{py-3} L{px+3},{py+3} M{px-3},{py+3} L{px+3},{py-3}~#0000FF~0')
   shapes.append('#@$'.join(bits));gy+=height+90;maxx=max(maxx,x+300)
- doc={'head':{'docType':'1','editorVersion':'6.5.61','newgId':True,'c_para':{'name':'MarketSys Alpha '+sheet}},'canvas':f'CA~{maxx+100}~1800~#FFFFFF~yes~#CCCCCC~5~{maxx+100}~1800~line~5~pixel~5~0~0','shape':shapes,'BBox':{'x':40,'y':30,'width':maxx,'height':1740},'colors':{}}
+ doc={'head':{'docType':'1','editorVersion':'6.5.61','newgId':True,'c_para':{'name':'PenNet Alpha '+sheet}},'canvas':f'CA~{maxx+100}~1800~#FFFFFF~yes~#CCCCCC~5~{maxx+100}~1800~line~5~pixel~5~0~0','shape':shapes,'BBox':{'x':40,'y':30,'width':maxx,'height':1740},'colors':{}}
  (OUT/'schematic'/f'{sheet}.json').write_text(json.dumps(doc,indent=2))
 for sheet in sorted(set(p['sheet'] for p in PARTS)):schematic(sheet)
 
@@ -277,7 +277,7 @@ with (OUT/'checks'/'pin-net-map.csv').open('w',newline='') as f:
 def dsn(board):
  ps=[p for p in PARTS if p['board']==board];W,H=(64,64) if board=='main' else (20,22)
  # micron coordinates; same positive-down convention through routing/import.
- q=lambda v:str(round(v*1000,3));ss=[f'(pcb "MarketSys-{board}"',' (parser (string_quote ") (space_in_quoted_tokens on))',' (resolution um 10)',' (unit um)',' (structure','  (layer F.Cu (type signal) (property (index 0)))','  (layer B.Cu (type signal) (property (index 1)))',f'  (boundary (path pcb 0 0 0 {q(W)} 0 {q(W)} {q(H)} 0 {q(H)} 0 0))','  (via VIA_06_03)','  (rule (width 180) (clearance 150))', '  (autoroute_settings (fanout off) (autoroute on) (postroute off) (vias on))', ' )',' (placement']
+ q=lambda v:str(round(v*1000,3));ss=[f'(pcb "PenNet-{board}"',' (parser (string_quote ") (space_in_quoted_tokens on))',' (resolution um 10)',' (unit um)',' (structure','  (layer F.Cu (type signal) (property (index 0)))','  (layer B.Cu (type signal) (property (index 1)))',f'  (boundary (path pcb 0 0 0 {q(W)} 0 {q(W)} {q(H)} 0 {q(H)} 0 0))','  (via VIA_06_03)','  (rule (width 180) (clearance 150))', '  (autoroute_settings (fanout off) (autoroute on) (postroute off) (vias on))', ' )',' (placement']
  # Keepouts are inserted before structure closure, not in placement.
  end=ss.index(' )')
  if board=='main':

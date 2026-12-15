@@ -1,6 +1,6 @@
-# MarketSys engineer integration handoff
+# PenNet engineer integration handoff
 
-Prepared November 29, 2026. Released controller 0.7.3, nodes 0.7.2; source baseline e2c2f12. This is a source-verified reference, not a new flash or a live hardware acceptance test. Uncommitted LEDTEST/startup changes on Lin are excluded. Sources: [controller](../firmware/radio_central/radio_central.ino), [binary decoder](../libraries/MarketSysBench/src/HostDestination.h), [routing](../libraries/MarketSysBench/src/PenFlow.h), [command parser](../libraries/MarketSysBench/src/BenchAddress.h), all at e2c2f12.
+Prepared November 29, 2026. Released controller 0.7.3, nodes 0.7.2; source baseline e2c2f12. This is a source-verified reference, not a new flash or a live hardware acceptance test. Uncommitted LEDTEST/startup changes on Lin are excluded. Sources: [controller](../firmware/radio_central/radio_central.ino), [binary decoder](../libraries/PenNetBench/src/HostDestination.h), [routing](../libraries/PenNetBench/src/PenFlow.h), [command parser](../libraries/PenNetBench/src/BenchAddress.h), all at e2c2f12.
 
 ## Connection and preparation
 
@@ -44,7 +44,7 @@ Assume a clean auction, configured Nodes1/2, no FULL/FAULT destination and sessi
 | 3 | 2 | AA 55 02 10 65 00 00 00 03 00 00 00 02 00 CB F6 | Node1 OFF; Node2 flashing green HOLD_OPEN |
 | 4 | 1 | AA 55 02 10 65 00 00 00 04 00 00 00 01 00 D9 6B | Node1 solid green ACTIVE; Node2 solid blue LAST |
 
-A new head to the same ACTIVE destination causes HOLD_OPEN and clears the previous LAST to OFF. A different destination becomes ACTIVE; previous ACTIVE/HOLD_OPEN becomes LAST, and older LAST clears. Indications persist until changed. Radio ACKs confirm firmware state, not optical illumination. [Routing source](../libraries/MarketSysBench/src/PenFlow.h)
+A new head to the same ACTIVE destination causes HOLD_OPEN and clears the previous LAST to OFF. A different destination becomes ACTIVE; previous ACTIVE/HOLD_OPEN becomes LAST, and older LAST clears. Indications persist until changed. Radio ACKs confirm firmware state, not optical illumination. [Routing source](../libraries/PenNetBench/src/PenFlow.h)
 
 ## Retries and negative examples
 
@@ -102,7 +102,7 @@ These are ASCII console operations available before HOST raw mode. Tokens are no
 | ATC+DROP=1 | Bench only: ignore first successful ACK of next transaction |
 | ATC+DROP=0 | Disable pending ACK-drop injection |
 
-Sleep uses a120-second cycle with a5-second receive window; sleep enable is volatile across node restart. Do not use sleep while developing continuous head delivery. Manual PEN commands change saved routing records; use them in a separate bench exercise rather than interleaving with a binary-flow sequence. There is no registered standalone custom AT reboot command in this release; reboot is used internally during failed-OFF new-auction recovery. LEDTEST is uncommitted work, not included here. [Released controller registrations and handlers](../firmware/radio_central/radio_central.ino), [protocol](../libraries/MarketSysBench/src/BenchProtocol.h)
+Sleep uses a120-second cycle with a5-second receive window; sleep enable is volatile across node restart. Do not use sleep while developing continuous head delivery. Manual PEN commands change saved routing records; use them in a separate bench exercise rather than interleaving with a binary-flow sequence. There is no registered standalone custom AT reboot command in this release; reboot is used internally during failed-OFF new-auction recovery. LEDTEST is uncommitted work, not included here. [Released controller registrations and handlers](../firmware/radio_central/radio_central.ino), [protocol](../libraries/PenNetBench/src/BenchProtocol.h)
 
 ## CRC procedure
 

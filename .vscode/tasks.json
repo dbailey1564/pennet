@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "MarketSys: compile timer sleep test",
+      "label": "PenNet: compile timer sleep test",
       "type": "process",
       "command": "python3",
       "args": ["${workspaceFolder}/scripts/dev.py", "sleep-test"],
@@ -11,7 +11,7 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "MarketSys: build environment check",
+      "label": "PenNet: build environment check",
       "type": "process",
       "command": "python3",
       "args": ["${workspaceFolder}/scripts/dev.py", "build-check"],
@@ -20,7 +20,7 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "MarketSys: compile RAK P2P receive reference",
+      "label": "PenNet: compile RAK P2P receive reference",
       "type": "process",
       "command": "python3",
       "args": ["${workspaceFolder}/scripts/dev.py", "reference-rx"],
@@ -28,7 +28,7 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "MarketSys: compile RAK P2P transmit reference",
+      "label": "PenNet: compile RAK P2P transmit reference",
       "type": "process",
       "command": "python3",
       "args": ["${workspaceFolder}/scripts/dev.py", "reference-tx"],
@@ -36,7 +36,7 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "MarketSys: install pinned build tools",
+      "label": "PenNet: install pinned build tools",
       "type": "process",
       "command": "python3",
       "args": ["${workspaceFolder}/scripts/dev.py", "setup"],

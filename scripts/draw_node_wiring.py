@@ -1,4 +1,4 @@
-"""Draw the verified MarketSys node wiring as a high-resolution PNG (Pillow)."""
+"""Draw the verified PenNet node wiring as a high-resolution PNG (Pillow)."""
 from pathlib import Path
 import math
 from PIL import Image, ImageDraw, ImageFont
@@ -32,7 +32,7 @@ def jump_return(y):
 
 # Header
 box((0,0,W,208),'#18364b','#18364b',0)
-txt(130,55,'MarketSys | Node Wiring - Replacement Red FET',66,True,'white')
+txt(130,55,'PenNet | Node Wiring - Replacement Red FET',66,True,'white')
 txt(135,148,'RAK3272-SiP / RAK3172-SiP  +  LD1500SB  +  FDC6401N  +  one RGB LED',40,False,'#d7e8f3')
 txt(130,248,'BENCH OPERATING CONNECTIONS',40,True)
 txt(3670,248,'Revision 0.4.2  |  October 31, 2026',34,False,MUTED,'ra')

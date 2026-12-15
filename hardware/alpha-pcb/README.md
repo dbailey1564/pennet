@@ -1,10 +1,10 @@
-# MarketSys alpha PCB
+# PenNet alpha PCB by Silent Siren
 
 Current engineering candidate: **0.2**, top-access USB-C and power switch.
 
 - `engineering-0.2/README.md`: files, assembly options and review status.
 - `engineering-0.2/assembly/top-access-revision.md`: switch behavior and mechanics.
-- `MarketSys-alpha-0.2-engineering-package.zip`: complete review handoff.
+- `MarketSys-alpha-0.2-engineering-package.zip`: frozen review handoff under its original name. New packages use the PenNet prefix.
 - `build-sources/rev02/`: generators for this revision. Dependencies remain external.
 
 Revision 0.1 is retained for comparison; do not mix its BOM/CPL with revision 0.2.

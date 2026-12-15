@@ -1,4 +1,8 @@
-# MarketSys pen routing
+# PenNet by Silent Siren
+
+PenNet coordinates pen routing indicators. [Naming and compatibility](docs/naming.md) covers new work, integration with other systems and historical records.
+
+## Controller 0.6.2 release notes
 
 Current controller firmware: **0.6.2**. Nodes **1, 2 and 3** remain on **0.6.0**.
 The controller accepts a destination-only bench input and computes ACTIVE,
@@ -27,28 +31,29 @@ ignored build/releases/. No wiring or diagram changes accompany this release.
 
 ## Development workspace
 
-Open `/home/dbailey1564/Development/marketsys-pen-routing` through VS Code's
-existing `SSH: Lin` connection. Build commands run on Lin (Linux x86_64), rather
-than in Windows PowerShell.
+On Lin, open `/home/dbailey1564/Development/PenNet` through VS Code's
+existing SSH connection. This alias reaches the same checkout used by the
+project chats. Build on Lin (Linux x86_64).
 
 ```text
 Development/
-â”œâ”€â”€ marketsys-pen-routing/           Application repository
-â””â”€â”€ Tools/
-    â”œâ”€â”€ nanoDAP/                    Existing debugger reference; unchanged
-    â”œâ”€â”€ RUI3-Best-Practice/          Official RAK application references
-    â”œâ”€â”€ arduino-cli/1.5.1/          Pinned command-line builder
-    â””â”€â”€ marketsys-rui3/             Isolated board packages and downloads
+  PenNet/                     Application repository
+  PenNet-COBOL-Lab/           Isolated integration lab
+  Tools/
+    nanoDAP/                  Existing debugger reference
+    RUI3-Best-Practice/       Official RAK application references
+    arduino-cli/1.5.1/        Pinned command-line builder
+    pennet-rui3/              Board packages and downloads
+    pennet-uart-venv/         Serial tools
 ```
 
-The repository's origin is
-`https://github.com/dbailey1564/marketsys-pen-routing.git`. RAK's framework and
-examples are dependencies/references; this repository is not a fork of nanoDAP
-or RUI3, and has no upstream remote.
+Use the [PenNet repository](https://github.com/dbailey1564/marketsys-pen-routing)
+for firmware, scripts and design sources. RAK's framework and examples
+are separate dependencies.
 
 ## Build
 
-In VS Code, **Ctrl+Shift+B** runs **MarketSys: build environment check**.
+In VS Code, **Ctrl+Shift+B** runs **PenNet: build environment check**.
 Use **Terminal > Run Task** for the RAK receive/transmit reference builds or
 the pinned-tool installation task. These tasks use Python 3 and Arduino CLI;
 no Arduino IDE or Arduino extension is required to run them.
@@ -78,10 +83,10 @@ heartbeat; it contains no radio or indicator control commands. Its AT+VER query
 reports the RUI3 SDK version, not that custom application-version string.
 The RAK reference tasks compile the unchanged
 official examples, including their example radio parameters. They do not
-validate MarketSys radio settings and should not be treated as deployment images.
+validate PenNet radio settings and should not be treated as deployment images.
 They use the separate evaluation-board `reference_fqbn` from `toolchain.json`:
 the examples depend on LED_GREEN/LED_BLUE, which the SiP board does not define.
-The MarketSys build-check task uses the photo-confirmed SiP target instead.
+The PenNet build-check task uses the photo-confirmed SiP target instead.
 
 **There is no automatic upload task.** The four bench boards were uploaded
 deliberately using the official UART uploader and individually readback-verified.
@@ -141,7 +146,7 @@ halts the target. It is specific to this validated STM32WL flash layout; do not
 use it for a different device without reviewing the configuration.
 
 Backups live outside the repository under the sibling directory
-`Backups/marketsys/<board label>/<UTC timestamp>/`, with owner-only access.
+`Backups/pennet/<board label>/<UTC timestamp>/`, with owner-only access.
 Use `prototype-01` for central and `proto-nodeN-v1` for node N; verify physical
 identity and retain separate backups before programming each board.
 Backups can contain device credentials/settings: keep them out of Git and do

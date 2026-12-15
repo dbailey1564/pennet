@@ -89,7 +89,7 @@ On central: `ATC+PEN=?` reports link status. `ATC+PEN=<decimal-token>:<STATE>`
 commands node 1. New commands are rejected while a transaction is pending.
 This is a bench interface; USB binary framing/CRC decisions remain open.
 
-Use marketsys-uart-venv Python with `scripts/radio_link.py node-status`,
+Use pennet-uart-venv Python with `scripts/radio_link.py node-status`,
 `central-status`, or a lowercase state name. State commands require central
 attached and wait for a matching terminal result. `--token` allows deliberate
 duplicate/conflict tests. No end-to-end command is sent automatically at boot.

@@ -1,4 +1,4 @@
-"""Node1 bench LED commands. Run using the marketsys-uart-venv Python on Lin."""
+"""Node1 bench LED commands. Run using the pennet-uart-venv Python on Lin."""
 import argparse
 from pathlib import Path
 import time

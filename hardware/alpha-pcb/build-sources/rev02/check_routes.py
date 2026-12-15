@@ -80,11 +80,11 @@ for board in sys.argv[1:] or ['main','led']:
  report=dict(board=board,trace_count=len(traces),via_count=len(vias),open_nets=opens,clearance_errors=clearance,mounting_hole_clearance_errors=hole_errors,copper_outside_edge_margin=outside,
              scope='Independent geometric check only; not native EasyEDA ERC/DRC or electrical/RF validation')
  (OUT/'checks'/f'{board}-copper-check.json').write_text(json.dumps(report,indent=2))
- doc=json.loads((OUT/'pcb'/f'MarketSys-alpha-{board}.json').read_text());u=lambda v:round(v/.254,6)
+ doc=json.loads((OUT/'pcb'/f'PenNet-alpha-{board}.json').read_text());u=lambda v:round(v/.254,6)
  doc['shape']=[s for s in doc['shape'] if not s.startswith(('TRACK~ROUTED','VIA~ROUTED'))]
  for i,t in enumerate(traces):doc['shape'].append(f'TRACK~{u(t["width"])}~{t["layer"]}~{t["net"]}~'+ ' '.join(str(u(v)) for pt in t['points'] for v in pt)+f'~ggeROUTED_{i}~0')
  for i,v in enumerate(vias):doc['shape'].append(f'VIA~{u(v["x"])}~{u(v["y"])}~{u(.6)}~{v["net"]}~{u(.15)}~ggeROUTEDVIA_{i}~0')
- (OUT/'pcb'/f'MarketSys-alpha-{board}-routed.json').write_text(json.dumps(doc,indent=2))
+ (OUT/'pcb'/f'PenNet-alpha-{board}-routed.json').write_text(json.dumps(doc,indent=2))
  (OUT/'checks'/f'{board}-routes.json').write_text(json.dumps({'traces':traces,'vias':vias},indent=2))
  # Top-view preview of the actual pads/traces, not a photorealistic mock-up.
  scale_img=16;pad_img=60;im=Image.new('RGB',(int(W*scale_img)+2*pad_img,int(H*scale_img)+2*pad_img+60),'#18242b');dr=ImageDraw.Draw(im)
@@ -100,6 +100,6 @@ for board in sys.argv[1:] or ['main','led']:
   x,y=pt((v['x'],v['y']));dr.ellipse((x-4,y-4,x+4,y+4),outline='#e6d8ac',width=2)
  for x,y in holes:
   xx,yy=pt((x,y));rad=1.35*scale_img;dr.ellipse((xx-rad,yy-rad,xx+rad,yy+rad),fill='#18242b',outline='#e6d8ac')
- dr.text((pad_img,im.height-44),f'MarketSys ALPHA {board}: {W} x {H} mm - ENGINEERING REVIEW',fill='white')
+ dr.text((pad_img,im.height-44),f'PenNet ALPHA {board}: {W} x {H} mm - ENGINEERING REVIEW',fill='white')
  im.save(OUT/'pcb'/f'{board}-layout-preview.png')
  print(board,'traces',len(traces),'vias',len(vias),'open nets',len(opens),'clearance errors',len(clearance),'mount errors',len(hole_errors),'edge errors',len(outside))

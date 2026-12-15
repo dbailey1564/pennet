@@ -18,8 +18,8 @@ and wake nodes before an auction clear if each node must be verified live.
 From the checkout on Lin, using a matching 0.7.1 controller and node image:
 
 ```sh
-../Tools/marketsys-uart-venv/bin/python scripts/radio_link.py sleep --node 1
-../Tools/marketsys-uart-venv/bin/python scripts/radio_link.py wake --node 1
+../Tools/pennet-uart-venv/bin/python scripts/radio_link.py sleep --node 1
+../Tools/pennet-uart-venv/bin/python scripts/radio_link.py wake --node 1
 ```
 
 Replace 1 with any configured node address. Sleep and the controller's
@@ -46,5 +46,5 @@ Use matching 0.7.2 images because older 0.7.x receivers reject nonzero values
 in the previously reserved status bytes.
 
 ```sh
-../Tools/marketsys-uart-venv/bin/python scripts/radio_link.py poll --node 1
+../Tools/pennet-uart-venv/bin/python scripts/radio_link.py poll --node 1
 ```
