@@ -47,7 +47,7 @@ Development/
     pennet-uart-venv/         Serial tools
 ```
 
-Use the [PenNet repository](https://github.com/dbailey1564/marketsys-pen-routing)
+Use the [PenNet repository](https://github.com/dbailey1564/pennet)
 for firmware, scripts and design sources. RAK's framework and examples
 are separate dependencies.
 

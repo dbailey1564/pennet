@@ -116,6 +116,6 @@ Independent frame tests compare an arithmetic model of the COBOL serialization/C
 - Nonblocking timeouts: https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-commtimeouts
 - Micro Focus WINAPI convention example: https://www.microfocus.com/documentation/reuze/60d/djjaco.htm
 - Micro Focus/Windows static linkage discussion: https://community.rocketsoftware.com/rocket-visual-cobol-28/call-convention-74-is-cc74-3604
-- Implemented controller host interface: https://github.com/dbailey1564/marketsys-pen-routing/blob/e2c2f12/firmware/radio_central/radio_central.ino
-- CRC/frame decoder: https://github.com/dbailey1564/marketsys-pen-routing/blob/e2c2f12/libraries/MarketSysBench/src/HostDestination.h
-- Routing transitions: https://github.com/dbailey1564/marketsys-pen-routing/blob/e2c2f12/libraries/MarketSysBench/src/PenFlow.h
+- Implemented controller host interface: https://github.com/dbailey1564/pennet/blob/e2c2f12/firmware/radio_central/radio_central.ino
+- CRC/frame decoder: https://github.com/dbailey1564/pennet/blob/e2c2f12/libraries/MarketSysBench/src/HostDestination.h
+- Routing transitions: https://github.com/dbailey1564/pennet/blob/e2c2f12/libraries/MarketSysBench/src/PenFlow.h

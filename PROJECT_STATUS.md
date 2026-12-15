@@ -8,7 +8,7 @@ Lin reported matching commits on main and GitHub at `c42b00e`. Eight local files
 | --- | --- |
 | Development host | Lin, Debian 13 |
 | Working directory | `~/Development/PenNet` |
-| Repository | [PenNet by Silent Siren](https://github.com/dbailey1564/marketsys-pen-routing) |
+| Repository | [PenNet by Silent Siren](https://github.com/dbailey1564/pennet) |
 | Working tree | 6 modified, 2 untracked, 0 staged |
 | Toolchain | Arduino CLI 1.5.1 and RAK RUI3 4.2.4 verified December 14 |
 | Build | Environment-check sketch passed. Current controller and node changes remain unverified. |
