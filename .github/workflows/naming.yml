@@ -1,0 +1,24 @@
+name: PenNet naming
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  naming:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check product and company names
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 tests/test_naming.py
+          # The first check and new branches use the reviewed naming migration.
+          baseline=afeb6a5d2ff1366162bb76dff3d9bdd019b73e58
+          python3 scripts/check_naming.py --committed --base "$baseline"
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:scripts/check_naming.py" 2>/dev/null; then
+            python3 scripts/check_naming.py --committed --base "$BASE"
+          fi
