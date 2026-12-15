@@ -19,6 +19,7 @@ class NamingTest(unittest.TestCase):
         self.write("AGENTS.md", "- The product is **PenNet**. The company is **Silent Siren**.")
         self.write("old/reference.txt", OLD + " recorded in the original")
         self.write("old/" + OLD + "/file.txt", "untouched")
+        self.write("node.cpp", OLD.upper() + "_NODE_ID, 1")
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                  "commit", "-q", "-m", "fixture")
 
@@ -57,6 +58,22 @@ class NamingTest(unittest.TestCase):
     def test_actual_index(self):
         self.write("deep/nested/test.txt", "MARKET" + " SYSTEMS")
         (self.root / "deep/nested/test.txt").write_text("PenNet")
+        self.check(1)
+
+    def test_existing_macro_with_changed_version(self):
+        self.write("node.cpp", OLD.upper() + "_NODE_ID, 2")
+        self.check(0)
+
+    def test_cannot_multiply_identifiers(self):
+        self.write("node.cpp", (OLD.upper() + "_NODE_ID, 2\n") * 2)
+        self.check(1)
+
+    def test_brand_next_to_identifier(self):
+        self.write("node.cpp", OLD.upper() + "_NODE_ID, 2 // " + OLD)
+        self.check(1)
+
+    def test_fake_evidence(self):
+        self.write("docs/startup-recovery-070.md", "Backups/" + OLD + "/new/")
         self.check(1)
 
     def test_identity(self):

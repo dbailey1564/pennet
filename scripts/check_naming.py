@@ -1,6 +1,7 @@
 """Enforce PenNet by Silent Siren on paths and text without rewriting evidence."""
 import argparse
 from collections import Counter
+from hashlib import sha256
 from pathlib import PurePosixPath
 import re
 import subprocess
@@ -8,6 +9,11 @@ import sys
 
 # Accept machine separators in the search so spelling variations cannot slip in.
 LEGACY = re.compile(rb"market[ ._\t-]*sys", re.IGNORECASE)
+# Preserve only the exact compatibility tokens already in the same file.
+TECHNICAL = re.compile(rb"\b" + LEGACY.pattern + rb"(?:_node_id\b|bench(?=/))", re.IGNORECASE)
+# One pre-migration evidence line in the pending recovery notes. Bind it to
+# its original file and bytes without publishing a private backup location.
+EVIDENCE = {b"docs/startup-recovery-070.md": "124dce843a5beb952552d741f3b223be2c0f5f5768ab28319f2474d941cc5947"}
 IDENTITY = {
     b"README.md": b"# PenNet by Silent Siren",
     b"AGENTS.md": b"- The product is **PenNet**. The company is **Silent Siren**.",
@@ -73,14 +79,29 @@ def inspect(base, candidate):
         ):
             problems.append(f"{label!r} introduces an old name in a path")
         data = lines(blob(oid))
-        matching = [(n, line) for n, line in enumerate(data, 1) if LEGACY.search(line)]
-        if matching:
-            allowed = Counter(line for line in lines(blob(previous.get(path))) if LEGACY.search(line))
-            for number, line in matching:
-                if allowed[line]:
-                    allowed[line] -= 1
-                else:
-                    problems.append(f"{label!r} line {number} introduces an old name")
+        if not any(LEGACY.search(line) for line in data):
+            continue
+        before = lines(blob(previous.get(path)))
+        allowed = Counter(line for line in before if LEGACY.search(line))
+        tokens = Counter(token for line in before for token in TECHNICAL.findall(line))
+        evidence = EVIDENCE.get(path)
+        for number, line in enumerate(data, 1):
+            if not LEGACY.search(line):
+                continue
+            tokens.subtract(TECHNICAL.findall(line))
+            if any(n < 0 for n in tokens.values()):
+                problems.append(f"{label!r} line {number} adds a compatibility identifier")
+                break
+            if not LEGACY.search(TECHNICAL.sub(b"", line)):
+                continue
+            if allowed[line]:
+                allowed[line] -= 1
+                if evidence and sha256(line).hexdigest() == evidence:
+                    evidence = None
+            elif evidence and sha256(line).hexdigest() == evidence:
+                evidence = None
+            else:
+                problems.append(f"{label!r} line {number} introduces an old name")
     return problems, len(current)
 
 

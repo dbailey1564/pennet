@@ -41,6 +41,9 @@ the existing pre-commit hook.
 The check traverses Git paths at every depth. It rejects new legacy names in
 file or directory names, new or duplicated legacy text lines and missing
 product/company declarations. Matching existing lines are specific to a path.
+The device macro and library path may move within the same file up to their
+existing counts. A single dated recovery reference is checked by its exact
+line digest and location.
 A new file may use an established compatibility directory, without introducing
 the old name in its own path components or content. GitHub runs the check on
 pushes and pull requests. Binary contents, untracked files and external service
